@@ -2,7 +2,7 @@
 
 #### Question
 
-From a $30\text{ cm} \times 40\text{ cm}$ sheet, squares of side length $x$ are cut from the corners and the edges are folded up to form an open box.
+From a $30\,\text{cm} \times 40\,\text{cm}$ sheet, squares of side length $x$ are cut from the corners and the edges are folded up to form an open box.
 
 Write the volume as a function of $x$, determine the physically meaningful domain, and find the value of $x$ for which the volume is greatest.
 
@@ -10,18 +10,18 @@ Write the volume as a function of $x$, determine the physically meaningful domai
 
 ### Solution
 
-#### Step 1. Express the Box Dimensions and Volume as a Function of $x$
+#### Step 1. Sketch and Dimension the Open Box
 
-When a square of side length $x$ (in $\text{cm}$) is removed from each of the four corners of the $30\text{ cm} \times 40\text{ cm}$ rectangular sheet and the four flaps are folded upward at $90^\circ$:
+Removing a corner square of side length $x$ from all four corners shortens both the width and the length by $2x$ (one $x$ from each end) and creates vertical walls of height $x$:
 
 ```text
-  |<------------- 40 cm ------------->|
-  +-----+-----------------------+-----+  ---
-  |  x  |         flap          |  x  |   ^
-  +-----+-----------------------+-----+   |
-  |     |                       |     |   |
-  |flap |   Base: (40-2x) by    |flap | 30 cm
-  |     |         (30-2x)       |     |   |
-  +-----+-----------------------+-----+   |
-  |  x  |         flap          |  x  |   v
-  +-----+-----------------------+-----+  ---
+    |<--------------- 40 cm --------------->|
+  --+---+-------------------------------+---+--
+    | x |                               | x |  ^
+  --+---+-------------------------------+---+  |
+    |   |                               |   |  |
+    |   |     Base: (40 - 2x) by        |   | 30 cm
+    |   |           (30 - 2x)           |   |  |
+  --+---+-------------------------------+---+  |
+    | x |                               | x |  v
+  --+---+-------------------------------+---+--
