@@ -4,9 +4,7 @@
 
 Analyze the left-hand and right-hand limits of
 
-$$
-f(x) = \frac{1}{x - 2}
-$$
+$$f(x) = \frac{1}{x - 2}$$
 
 as $x \to 2$. Does the two-sided limit exist? Interpret the result on a sketch of the graph and identify the vertical asymptote.
 
@@ -14,61 +12,53 @@ as $x \to 2$. Does the two-sided limit exist? Interpret the result on a sketch o
 
 ### Solution
 
-#### Step 1. Analyze the Left-Hand Limit ($x \to 2^-$)
+#### Step 1. Domain and One-Sided Limits as $x \to 2$
 
-When $x$ approaches $2$ from the left ($x \to 2^-$), $x$ takes values strictly smaller than $2$ (for example, $x = 1.9, 1.99, 1.999$):
-- The numerator is the positive constant $1$.
-- The denominator $x - 2$ is **negative** and approaches $0$ from below ($x - 2 \to 0^-$).
-- Dividing a positive constant by an arbitrarily small negative number produces a negative number of arbitrarily large magnitude:
+The function $f(x) = \frac{1}{x - 2}$ is defined for all $x \in \mathbb{R} \setminus \{2\}$. As $x \to 2$, the numerator stays fixed at $1$ while the denominator $x - 2$ approaches $0$, so the magnitude $\vert{}f(x)\vert{}$ grows without bound. The sign of $f(x)$ depends on which side of $2$ we approach from:
 
-$$
-\lim_{x \to 2^-} \frac{1}{x - 2} = -\infty
-$$
+1. **Left-Hand Limit ($x \to 2^{-}$):**
+   For $x < 2$, we have $x - 2 < 0$. As $x$ gets arbitrarily close to $2$ from the left (e.g., $x = 1.9 \implies f(1.9) = -10$; $x = 1.99 \implies f(1.99) = -100$; $x = 1.999 \implies f(1.999) = -1000$), we divide $+1$ by tiny negative numbers ($0^{-}$):
 
-| $x$ (approaching from left) | $x - 2$ | $f(x) = \frac{1}{x - 2}$ |
-| :--- | :--- | :--- |
-| $1.9$ | $-0.1$ | $-10$ |
-| $1.99$ | $-0.01$ | $-100$ |
-| $1.999$ | $-0.001$ | $-1{,}000$ |
+   $$\lim_{x \to 2^{-}} \frac{1}{x - 2} = -\infty$$
+
+2. **Right-Hand Limit ($x \to 2^{+}$):**
+   For $x > 2$, we have $x - 2 > 0$. As $x$ gets arbitrarily close to $2$ from the right (e.g., $x = 2.1 \implies f(2.1) = 10$; $x = 2.01 \implies f(2.01) = 100$; $x = 2.001 \implies f(2.001) = 1000$), we divide $+1$ by tiny positive numbers ($0^{+}$):
+
+   $$\lim_{x \to 2^{+}} \frac{1}{x - 2} = +\infty$$
 
 ---
 
-#### Step 2. Analyze the Right-Hand Limit ($x \to 2^+$)
+#### Step 2. Does the Two-Sided Limit Exist?
 
-When $x$ approaches $2$ from the right ($x \to 2^+$), $x$ takes values strictly greater than $2$ (for example, $x = 2.1, 2.01, 2.001$):
-- The numerator is the positive constant $1$.
-- The denominator $x - 2$ is **positive** and approaches $0$ from above ($x - 2 \to 0^+$).
-- Dividing a positive constant by an arbitrarily small positive number produces a positive number of arbitrarily large magnitude:
+**No, the two-sided limit $\lim_{x \to 2} \frac{1}{x - 2}$ does not exist.**
 
-$$
-\lim_{x \to 2^+} \frac{1}{x - 2} = +\infty
-$$
-
-| $x$ (approaching from right) | $x - 2$ | $f(x) = \frac{1}{x - 2}$ |
-| :--- | :--- | :--- |
-| $2.1$ | $+0.1$ | $+10$ |
-| $2.01$ | $+0.01$ | $+100$ |
-| $2.001$ | $+0.001$ | $+1{,}000$ |
+1. A limit $\lim_{x \to 2} f(x) = L$ exists in $\mathbb{R}$ only if $f(x)$ approaches a single **finite** real number $L$, whereas $\vert{}f(x)\vert{} \to \infty$ as $x \to 2$.
+2. Moreover, the left-hand and right-hand behaviors diverge in **opposite infinite directions** ($-\infty \neq +\infty$), so even an infinite two-sided limit does not exist.
 
 ---
 
-#### Step 3. Determine Existence of the Two-Sided Limit
+#### Step 3. Sketch of the Graph and Identification of the Vertical Asymptote
 
-A two-sided limit $\lim_{x \to 2} f(x)$ exists as a finite real number if and only if both one-sided limits exist as finite real numbers and are equal. Here:
-1. Neither one-sided limit is finite (both diverge infinitely).
-2. Even in the extended real sense, the left-hand limit ($-\infty$) and right-hand limit ($+\infty$) go in opposite directions ($-\infty \neq +\infty$).
+The graph of $f(x) = \frac{1}{x - 2}$ is the standard hyperbola $y = \frac{1}{x}$ shifted $2$ units to the right:
 
-Therefore, the two-sided limit **$\lim_{x \to 2} \frac{1}{x - 2}$ does not exist**.
-
----
-
-#### Step 4. Identify the Vertical Asymptote and Sketch Interpretation
-
-- **Vertical Asymptote:** Because at least one one-sided limit of $f(x)$ is infinite as $x \to 2$, the vertical line **$x = 2$** is a **vertical asymptote** of the graph.
-
-- **Geometric Interpretation on the Sketch:**
-  The graph of $f(x) = \frac{1}{x - 2}$ is the standard rectangular hyperbola $y = \frac{1}{x}$ shifted **$2$ units to the right**:
-  - **Vertical Asymptote ($x = 2$):** Draw a dashed vertical line at $x = 2$. The curve never touches or crosses this line because $x = 2$ is excluded from the domain.
-  - **Left Branch ($x < 2$):** Lies in the region below the $x$-axis for $x \in (-\infty, 2)$, passing through the $y$-intercept $\left(0, -\frac{1}{2}\right)$ and $(1, -1)$, and plunging steeply downward toward $-\infty$ as it hugs the left side of the dashed line $x = 2$.
-  - **Right Branch ($x > 2$):** Lies entirely in Quadrant I for $x \in (2, +\infty)$, shooting steeply upward toward $+\infty$ as it hugs the right side of the dashed line $x = 2$, and passing through $(3, 1)$ and $\left(4, \frac{1}{2}\right)$.
-  - **Horizontal Asymptote ($y = 0$):** As $x \to \pm\infty$, $\frac{1}{x - 2} \to 0$, so both branches flatten out along the $x$-axis ($y = 0$).
+```text
+                y
+                ^
+                |          :  ^  (f(x) -> +infinity as x -> 2+)
+              4 +          :  |
+                |          :  |
+              2 +          :   \
+                |          :    * (3, 1)
+              1 +          :     \
+                |          :      * (4, 1/2)
+  --------------+----+-----+------+----+----> x
+             -1 |    0    1:     2    3    4
+   (0, -1/2) *  |          :
+             \  |          :
+             -1 +    * (1, -1)
+                |     \    :
+             -2 +      |   :
+                |      |   :
+             -4 +      v   :
+                |  (f(x) -> -infinity as x -> 2-)
+                           x = 2 (Vertical Asymptote)
