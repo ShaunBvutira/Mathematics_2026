@@ -12,15 +12,16 @@ Build a cost function depending on the point where the cable comes out of the wa
 
 ### Solution
 
-#### Step 1. Set Up the Geometry and Define the Variable
+#### Step 1. Set Up the Geometry and Derive the Underwater and Land Cable Lengths
 
-Let $O$ be the point on the opposite bank directly across the river from $A$ (so the segment $AO$ is perpendicular to both riverbanks and has length $100\text{ m}$), and let $P$ be the point along the opposite bank between $O$ and $B$ where the cable comes out of the water.
+Let $O$ be the point on the opposite bank directly across from $A$ (so $AO = 100\text{ m}$ and $OB = 500\text{ m}$, with $\angle AOB = 90^\circ$). Let $P$ be the landing point on the opposite bank where the cable comes out of the water, located at a distance $x$ (in meters) from $O$ toward $B$:
 
 ```text
-  Opposite bank:  O -------- x -------- P ------------ (500 - x) ------------ B
-                  |                    /
-                  |                   /
-  River (100 m)   | 100 m            /  Underwater cable: sqrt(100^2 + x^2)
-                  |                 /
-                  |                /
-  Near bank:      A --------------+
+  Opposite Bank:   O <-------- x --------> P <----------- (500 - x) -----------> B
+                   |                     /
+                   |                   /
+            100 m  |                 /  Underwater length:
+          (River)  |               /    L_water(x) = sqrt(100^2 + x^2)
+                   |             /
+                   |           /
+  Starting Bank:   A ---------+
