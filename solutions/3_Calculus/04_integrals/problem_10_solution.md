@@ -20,45 +20,36 @@ on $[0, 2]$. Only then compute the integral exactly, compare the result with the
 
 ### Solution
 
-#### Step 1. Estimate the Range of Values Before Computing the Integral
+#### Step 1. Estimate the Range of the Integral Before Computing It
 
-1. **Apply the Comparison (Bounding) Property of Definite Integrals:**
-   If $m \le f(x) \le M$ for all $x \in [a, b]$ with $a \le b$, then the area under $y = f(x)$ on $[a, b]$ must lie between the area of the inscribed rectangle of height $m$ and the circumscribed rectangle of height $M$:
+Apply the **Comparison (Boundedness) Property of Definite Integrals**: if a continuous function $f(x)$ satisfies $m \le f(x) \le M$ for all $x \in [a, b]$ with $a \le b$, then
 
-   $$
-   m(b - a) \le \int_{a}^{b} f(x) \, dx \le M(b - a)
-   $$
+$$
+m(b - a) \le \int_{a}^{b} f(x) \, dx \le M(b - a).
+$$
 
-2. **Substitute the Given Bounds and Interval Endpoints:**
-   On the interval $[a, b] = [0, 2]$ (whose width is $b - a = 2 - 0 = 2$), the integrand $f(x) = x^2 + 1$ increases monotonically from $f(0) = 1$ to $f(2) = 5$, so:
+Here, $f(x) = x^2 + 1$, $a = 0$, $b = 2$ (so the interval width is $b - a = 2 - 0 = 2$), the lower bound is $m = 1$ (attained at $x = 0$), and the upper bound is $M = 5$ (attained at $x = 2$):
 
-   $$
-   1 \le x^2 + 1 \le 5 \qquad \text{for all } x \in [0, 2]
-   $$
+$$
+\begin{aligned}
+1 \cdot (2 - 0) &\le \int_{0}^{2} (x^2 + 1) \, dx \le 5 \cdot (2 - 0) \\
+2 &\le \int_{0}^{2} (x^2 + 1) \, dx \le 10
+\end{aligned}
+$$
 
-   Integrating across the inequality over $[0, 2]$ yields:
+*(Geometrically, since $x^2 + 1 > 0$ on $[0, 2]$, the area under $y = x^2 + 1$ over $[0, 2]$ contains a rectangle of base $2$ and height $1$ (area $2$) and fits inside a rectangle of base $2$ and height $5$ (area $10$).)*
 
-   $$
-   \begin{aligned}
-   \int_{0}^{2} 1 \, dx &\le \int_{0}^{2} (x^2 + 1) \, dx \le \int_{0}^{2} 5 \, dx \\
-   1 \cdot (2 - 0) &\le \int_{0}^{2} (x^2 + 1) \, dx \le 5 \cdot (2 - 0) \\
-   2 &\le \int_{0}^{2} (x^2 + 1) \, dx \le 10
-   \end{aligned}
-   $$
+Before integrating, we know the exact value must lie in:
 
-   *(Furthermore, because $f(x) = x^2 + 1$ is strictly greater than $1$ for $x > 0$ and strictly less than $5$ for $x < 2$, the exact value must lie strictly inside the open interval $(2, 10)$.)*
+$$
+\left[2,\; 10\right]
+$$
 
 ---
 
 #### Step 2. Compute the Definite Integral Exactly
 
-Find an antiderivative of $f(x) = x^2 + 1$:
-
-$$
-F(x) = \int (x^2 + 1) \, dx = \frac{x^3}{3} + x
-$$
-
-Apply the Fundamental Theorem of Calculus (Newton–Leibniz formula) on $[0, 2]$:
+Find an antiderivative of $f(x) = x^2 + 1$ and evaluate from $x = 0$ to $x = 2$ using the Fundamental Theorem of Calculus:
 
 $$
 \begin{aligned}
@@ -75,29 +66,31 @@ $$
 
 #### Step 3. Compare the Exact Result with the Earlier Estimate
 
-Convert the exact value $\frac{14}{3}$ to a mixed number or decimal and place it within the estimated range $[2, 10]$:
+Compare $\frac{14}{3} \approx 4.67$ against the interval $[2, 10]$:
 
 $$
 2 < \frac{14}{3} \approx 4.67 < 10
 $$
 
-- **Lower bound check:** $\frac{14}{3} = 4.67 > 2$ (exceeds the minimum rectangle area by $2.67$).
-- **Upper bound check:** $\frac{14}{3} = 4.67 < 10$ (falls safely below the maximum rectangle area by $5.33$).
-- **Geometric reasonableness:** Because $y = x^2 + 1$ is concave up ($f''(x) = 2 > 0$), the curve bows below the straight secant line connecting $(0, 1)$ and $(2, 5)$ (whose trapezoid area is $\frac{1 + 5}{2} \cdot 2 = 6$). Thus, getting $\frac{14}{3} \approx 4.67 < 6$ confirms both the bounding check and the concavity geometry.
+- The exact value $\frac{14}{3}$ sits comfortably inside the predicted range $[2, 10]$ (and is strictly between $2$ and $10$ because $x^2 + 1$ is neither identically $1$ nor identically $5$ on $[0, 2]$).
+- Because $f(x) = x^2 + 1$ is concave up, its graph bends below the line segment connecting $(0, 1)$ and $(2, 5)$, which explains why $\frac{14}{3} \approx 4.67$ lies below the midpoint $\frac{2 + 10}{2} = 6$ of the bounding interval.
 
 ---
 
-#### Step 4. Explain What Types of Computational Errors This Check Can Detect
+#### Step 4. Explain What Type of Computational Error Such a Check Can Detect
 
-Bounding a definite integral before calculating acts as an immediate **sanity check** that catches gross algebraic and arithmetic mistakes whenever an answer falls outside $[2, 10]$:
+A pre-computation bounding estimate ($m(b - a) \le \int_a^b f(x)\,dx \le M(b - a)$) is a **gross-error and range-violation check**: it immediately flags any mistake that pushes the calculated result **strictly outside $[2, 10]$** (or onto a boundary when the integrand is non-constant).
 
-1. **Sign Errors in the Antiderivative or Evaluation:**
-   - Accidentally subtracting instead of adding when evaluating $F(2)$ (e.g., $\frac{8}{3} - 2 = \frac{2}{3} \approx 0.67 < 2$) or reversing the limits $F(0) - F(2) = -\frac{14}{3} < 0$ immediately violates the lower bound $2$.
-2. **Missing or Inverted Factors in the Power Rule:**
-   - Multiplying by the exponent instead of dividing (differentiating instead of integrating: $[2x]_{0}^{2} = 4$, or writing $3x^3 + x \implies 26 > 10$) or forgetting to divide by $3$ ($\left[x^3 + x\right]_{0}^{2} = 10$, hitting the strict upper boundary) gets flagged immediately.
-3. **Omission of Constant Terms or Limit Substitution Mistakes:**
-   - Forgetting to integrate the $+1$ term (giving $\frac{8}{3} \approx 2.67$, close to the lower edge) or substituting the wrong upper limit (e.g., plugging in $x = 3$ instead of $x = 2$, yielding $\frac{27}{3} + 3 = 12 > 10$) produces an out-of-range result.
-4. **Order-of-Magnitude / Decimal-Point Errors:**
-   - Any arithmetic slip that shifts a decimal place (such as $0.467$ or $46.7$) falls outside $[2, 10]$ and is instantly exposed.
+1. **Errors Detected by the Bound $[2, 10]$ (Out-of-Range Results):**
+   - **Sign or reversed-limit errors:** Subtracting $F(0) - F(2)$ gives $-\frac{14}{3} < 2$, which immediately violates the positivity bound whenever $f(x) > 0$.
+   - **Missing the factor $\frac{1}{3}$ (or forgetting to divide by the new exponent):** Integrating $x^2 + 1$ as $x^3 + x$ gives $[x^3 + x]_{0}^{2} = 8 + 2 = 10$, which hits the extreme upper bound—impossible for a continuous non-constant function on $[0, 2]$.
+   - **Wrong upper-limit evaluation or scaling mistakes:** Plugging in $x = 3$ instead of $x = 2$ gives $\frac{27}{3} + 3 = 12 > 10$; multiplying instead of dividing by $3$ gives $[3x^3 + x]_{0}^{2} = 26 > 10$.
+   - **Dropping the $+1$ term over $[0, 2]$:** Wait—if someone integrates only $x^2$ to get $\left[\frac{x^3}{3}\right]_{0}^{2} = \frac{8}{3} \approx 2.67$, notice that $2.67 \in [2, 10]$, so the bound alone does **not** catch it! (By contrast, if someone drops $x^2$ and integrates only $1$ incorrectly as $[x]_{0}^{1} = 1 < 2$, or gets $0$, that falls below $2$ and is caught.)
 
-*(Note on limitation: While bounding guarantees detection of any error that pushes the result outside $[2, 10]$, a small internal arithmetic slip that leaves the value inside $(2, 10)$—such as obtaining $\frac{13}{3} \approx 4.33$—requires direct differentiation of the antiderivative $F'(x) = f(x)$ for complete verification.)*
+2. **Limitation — In-Range Errors Require Another Check:**
+   Because the bounding inequality only tests whether the result falls inside $[2, 10]$, **any mistake whose output happens to land inside $(2, 10)$ passes the bound check undetected**:
+   - Differentiating instead of integrating gives $[2x]_{0}^{2} = 4 \in (2, 10)$.
+   - Dropping the $+1$ term gives $\left[\frac{x^3}{3}\right]_{0}^{2} = \frac{8}{3} \approx 2.67 \in (2, 10)$.
+   - Minor fraction or substitution slips, such as $\frac{2^2}{3} + 2 = \frac{10}{3} \approx 3.33 \in (2, 10)$ or $\frac{8}{3} + 4 = \frac{20}{3} \approx 6.67 \in (2, 10)$.
+
+   To catch these **in-range errors**, a second independent verification is required—most directly **differentiating the antiderivative** to confirm $\frac{d}{dx}\left(\frac{x^3}{3} + x\right) = x^2 + 1$, or comparing against a tighter geometric approximation (such as the trapezoidal rule $\frac{1 + 5}{2} \cdot 2 = 6$, which provides a strict upper bound for a concave-up function).
