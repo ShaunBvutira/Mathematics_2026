@@ -2,7 +2,7 @@
 
 #### Question
 
-Computes
+Compute
 
 $$\int_{-1}^{2} x \, dx.$$
 
@@ -12,36 +12,18 @@ Then separately compute the areas of the parts of the graph below and above the 
 
 ### Solution
 
-#### Step 1. Compute the Definite Integral $\int_{-1}^{2} x \, dx$
+#### Step 1. Sketch the Graph of $f(x) = x$ on $[-1, 2]$
 
-Find an antiderivative of $f(x) = x$:
-
-$$F(x) = \int x \, dx = \frac{x^2}{2}$$
-
-Apply the Fundamental Theorem of Calculus (Newton–Leibniz formula) $\int_{a}^{b} f(x) \, dx = F(b) - F(a)$ over $[-1, 2]$:
-
-$$\begin{aligned} \int_{-1}^{2} x \, dx &= \left[ \frac{x^2}{2} \right]_{-1}^{2} \\ &= \frac{2^2}{2} - \frac{(-1)^2}{2} \\ &= \frac{4}{2} - \frac{1}{2} \\ &= \frac{3}{2} = 1.5 \end{aligned}$$
-
-Thus, the value of the definite integral is **$\frac{3}{2}$**.
-
----
-
-#### Step 2. Split the Interval at the Zero of $f(x)$
-
-Examine the sign of $f(x) = x$ on $[-1, 2]$:
-- The zero occurs at $x = 0$.
-- **On $[-1, 0)$:** $f(x) = x < 0$, so the graph lies **below** the $x$-axis.
-- **On $(0, 2]$:** $f(x) = x > 0$, so the graph lies **above** the $x$-axis.
+The function $f(x) = x$ is a straight line passing through the origin $(0, 0)$ with slope $1$, connecting the endpoint $(-1, -1)$ below the $x$-axis to the endpoint $(2, 2)$ above the $x$-axis:
 
 ```text
-          y
-          ^
-        2 |         /|
-          |        / |
-        1 |       /  |  A_above = 2
-          |      /   |  (above x-axis)
-  --------+-----*----+------------> x
-       -1 |    /0    2
-       -1 |   /
-          |--/   A_below = 1/2
-          |      (below x-axis)
+    y
+  2 |                     * (2, 2)
+    |                   / |
+  1 |                 /   |
+    |               /  +  |  A_above = 2
+----+-------------*-------+---------> x
+ -1 |           / |0      2
+    |    -    /   |
+ -1 | * (-1, -1)  |
+    | A_below = 1/2
