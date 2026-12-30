@@ -6,66 +6,70 @@ It is known that
 
 $$f'(x) = (x - 1)(x + 2).$$
 
-Determine the monotonicity and the locations of the extrema, and sketch a possible qualitative shape of the function. Then, for
+1. Determine the monotonicity and the locations of the extrema, and sketch a possible qualitative shape of the function.
+2. Then, for
 
-$$g(x) = \frac{x^3}{3} + \frac{x^2}{2} - 2x$$
+$$g(x) = \frac{x^3}{3} + \frac{x^2}{2} - 2x,$$
 
 verify that $g'(x) = (x - 1)(x + 2)$, and compare the specific graph with the earlier qualitative sketch.
 
 ---
 
-### Solution
+### Part 1. Reconstructing $f(x)$ from $f'(x) = (x - 1)(x + 2)$
 
-#### Step 1. Find Critical Points and Sign of $f'(x)$
+#### Step 1. Find the Critical Points
 
-Given $f'(x) = (x - 1)(x + 2)$:
+Set $f'(x) = 0$:
 
-1. **Critical points ($f'(x) = 0$):**
-   $$(x - 1)(x + 2) = 0 \implies x_1 = -2 \qquad \text{and} \qquad x_2 = 1$$
+$$(x - 1)(x + 2) = 0 \implies x = -2 \quad \text{or} \quad x = 1.$$
 
-2. **Sign chart of $f'(x) = (x - 1)(x + 2)$:**
-   Since $f'(x)$ is an upward-opening parabola with roots at $x = -2$ and $x = 1$:
+These two points divide the real line into three open intervals:
 
-   | Interval | Sign of $(x + 2)$ | Sign of $(x - 1)$ | Sign of $f'(x)$ | Monotonicity of $f(x)$ |
-   | :--- | :---: | :---: | :---: | :--- |
-   | **$(-\infty, -2)$** | $-$ | $-$ | **$+$** | **Strictly increasing** |
-   | **$(-2, 1)$** | $+$ | $-$ | **$-$** | **Strictly decreasing** |
-   | **$(1, \infty)$** | $+$ | $+$ | **$+$** | **Strictly increasing** |
+$$(-\infty, -2), \qquad (-2, 1), \qquad (1, +\infty).$$
 
 ---
 
-#### Step 2. Determine Monotonicity Intervals, Locations of Extrema, and Inflection Point
+#### Step 2. Sign Table and Monotonicity
 
-1. **Monotonicity intervals:**
-   - $f$ is **strictly increasing** on $(-\infty, -2]$ and on $[1, \infty)$.
-   - $f$ is **strictly decreasing** on $[-2, 1]$.
+Evaluate the signs of the factors $(x + 2)$ and $(x - 1)$, and their product $f'(x)$, on each interval:
 
-2. **Locations and character of local extrema (by the First Derivative Test):**
-   - **At $x = -2$:** $f'(x)$ changes sign from **positive** ($x < -2$) to **negative** ($x > -2$), so $f$ has a **local maximum at $x = -2$**.
-   - **At $x = 1$:** $f'(x)$ changes sign from **negative** ($x < 1$) to **positive** ($x > 1$), so $f$ has a **local minimum at $x = 1$**.
+| Interval | Sign of $(x + 2)$ | Sign of $(x - 1)$ | Sign of $f'(x)$ | Behavior of $f(x)$ |
+| :--- | :---: | :---: | :---: | :--- |
+| $(-\infty, -2)$ | $-$ | $-$ | $+$ | Strictly increasing ($\nearrow$) |
+| $x = -2$ | $0$ | $-$ | $0$ | Local maximum |
+| $(-2, 1)$ | $+$ | $-$ | $-$ | Strictly decreasing ($\searrow$) |
+| $x = 1$ | $+$ | $0$ | $0$ | Local minimum |
+| $(1, +\infty)$ | $+$ | $+$ | $+$ | Strictly increasing ($\nearrow$) |
 
-3. **Concavity and inflection point (from $f''(x)$):**
-   Expanding $f'(x) = x^2 + x - 2$ and differentiating gives:
-   $$f''(x) = 2x + 1$$
-   - $f''(x) = 0 \implies x = -\frac{1}{2}$ (the midpoint between $-2$ and $1$).
-   - For $x < -\frac{1}{2}$, $f''(x) < 0$ (**concave down**); for $x > -\frac{1}{2}$, $f''(x) > 0$ (**concave up**).
-   - Thus, every antiderivative $f$ has an **inflection point at $x = -\frac{1}{2}$**.
+- **Strictly increasing:** $(-\infty, -2]$ and $[1, +\infty)$
+- **Strictly decreasing:** $[-2, 1]$
 
-4. **Qualitative sketch of $y = f(x)$ (determined up to an arbitrary vertical shift $+C$):**
+---
+
+#### Step 3. Locations of the Local Extrema
+
+By the First Derivative Test:
+
+- **At $x = -2$:** $f'(x)$ changes sign from $+$ to $-$, so $f(x)$ has a **local maximum** at $x = -2$.
+- **At $x = 1$:** $f'(x)$ changes sign from $-$ to $+$, so $f(x)$ has a **local minimum** at $x = 1$.
+
+*(Note: Without knowing a constant of integration or a specific point on the curve, we only know the $x$-coordinates of the extrema, not their $y$-values.)*
+
+---
+
+#### Step 4. Qualitative Sketch of $f(x)$
+
+Since $f'(x)$ is an upward-opening quadratic, any antiderivative $f(x)$ is a cubic curve rising to a peak at $x = -2$, descending through an inflection point midway between the extrema (at $x = -\frac{1}{2}$, where $f''(x) = 2x + 1 = 0$), dipping to a valley at $x = 1$, and then rising indefinitely.
 
 ```text
-          Qualitative Sketch of f(x) (up to vertical shift C)
-
-                         y
-                         ^
-             Local Max   |           /
-             at x = -2   |          /
-               .-*-.     |         /
-              /     \    |        /
-             /       * <-+-------/--- Inflection point at x = -1/2
-            /         \  |      /
-  ---------+-----------\-+-----/----------> x
-          / -2        0 \    1/
-         /               '-*-'
-        /              Local Min
-                        at x = 1
+                       y
+                       ^
+            .-*-.      |            /
+          .'     '.    |           /
+         /  x=-2   '.  |          /
+        / (local max)'.|         /
+       /               \        /
+  ----+-----+----------+---+---/-----> x
+           -2         0  '.1 .'
+                           '-*'
+                           x=1 (local min)
