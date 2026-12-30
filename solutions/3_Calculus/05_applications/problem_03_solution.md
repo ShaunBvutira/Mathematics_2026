@@ -2,7 +2,7 @@
 
 #### Question
 
-From a $30\,\text{cm} \times 40\,\text{cm}$ sheet, squares of side length $x$ are cut from the corners and the edges are folded up to form an open box.
+From a $30\;\mathrm{cm} \times 40\;\mathrm{cm}$ sheet, squares of side length $x$ are cut from the corners and the edges are folded up to form an open box.
 
 Write the volume as a function of $x$, determine the physically meaningful domain, and find the value of $x$ for which the volume is greatest.
 
@@ -10,18 +10,20 @@ Write the volume as a function of $x$, determine the physically meaningful domai
 
 ### Solution
 
-#### Step 1. Sketch and Dimension the Open Box
+#### Step 1. Sketch and Dimensions
 
-Removing a corner square of side length $x$ from all four corners shortens both the width and the length by $2x$ (one $x$ from each end) and creates vertical walls of height $x$:
+Cutting a square of side length $x$ (in $\mathrm{cm}$) from each of the four corners removes $2x$ from both the width and the length of the cardboard sheet:
 
 ```text
-    |<--------------- 40 cm --------------->|
-  --+---+-------------------------------+---+--
-    | x |                               | x |  ^
-  --+---+-------------------------------+---+  |
-    |   |                               |   |  |
-    |   |     Base: (40 - 2x) by        |   | 30 cm
-    |   |           (30 - 2x)           |   |  |
-  --+---+-------------------------------+---+  |
-    | x |                               | x |  v
-  --+---+-------------------------------+---+--
+          |<-------------- 40 cm -------------->|
+        --+-------+---------------------+-------+--
+        x |  cut  |                     |  cut  |
+        --+-------+---------------------+-------+--
+          |       |                     |       |
+          |       |   Base of the box   |       |  30 - 2x
+          |       | (40 - 2x) x (30 - 2x)       |
+          |       |                     |       |
+        --+-------+---------------------+-------+--
+        x |  cut  |                     |  cut  |
+        --+-------+---------------------+-------+--
+          |<- x ->|<----- 40 - 2x ----->|<- x ->|
