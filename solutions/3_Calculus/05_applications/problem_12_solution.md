@@ -2,7 +2,7 @@
 
 #### Question
 
-A museum wants to create a rectangular exhibition room next to an existing straight wall. The side along the wall does not need to be built. The remaining three sides are to be constructed to two different standards: the two sides perpendicular to the wall cost $300$ PLN/m each, while the side parallel to the wall costs $500$ PLN/m. The budget is $30{,}000$ PLN.
+A museum wants to create a rectangular exhibition room next to an existing straight wall. The side along the wall does not need to be built. The remaining three sides are to be constructed to two different standards: the two sides perpendicular to the wall cost $300\;\mathrm{PLN/m}$ each, while the side parallel to the wall costs $500\;\mathrm{PLN/m}$. The budget is $30{,}000\;\mathrm{PLN}$.
 
 Build a model that maximizes the area of the room and prepare a complete analysis containing:
 1. definition of variables and units,
@@ -24,7 +24,7 @@ Finally, indicate which part of the solution required modeling the problem and w
 
 Let the rectangular floor plan of the exhibition room be described by the following variables:
 
-- **$x$** — length of each of the two walls **perpendicular** to the existing straight wall, measured in **meters ($\text{m}$)** (written simply as $\mathrm{m}$).
+- **$x$** — length of each of the two walls **perpendicular** to the existing straight wall, measured in **meters ($\mathrm{m}$)**.
 - **$y$** — length of the single wall **parallel** to the existing straight wall, measured in **meters ($\mathrm{m}$)**.
 - **$C$** — total construction cost of the three new walls, measured in **Polish złoty ($\mathrm{PLN}$)**.
 - **$A$** — floor area of the rectangular exhibition room, measured in **square meters ($\mathrm{m}^2$)**.
